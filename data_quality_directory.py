@@ -7,6 +7,8 @@ from urllib.parse import urlsplit
 
 def data_quality_app_url():
     """An administrator may connect an approved public HTTPS deployment later."""
+    if os.getenv('DATA_QUALITY_LOCAL_DEV') == '1':
+        return 'http://127.0.0.1:8501'
     value = (os.environ.get('SUITE_APP_URL_DATA_QUALITY') or os.environ.get('DATA_QUALITY_APP_URL', '')).strip()
     if not value:
         try:

@@ -15,3 +15,4 @@ data/*activity_fallback.json
 data/*_activity_fallback.json
 .pytest*/
 data/workspaces/
+data/suite_active_workspace.json

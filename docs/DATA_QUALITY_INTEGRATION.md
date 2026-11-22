@@ -4,13 +4,13 @@ Status: local only, not deployed, not pushed. Based on remote Dev commit `c36495
 
 ## Prepared change
 
-Adds an eighth App Directory entry after the existing seven. Uses the existing Home directory renderer, card CSS and parent Daniel AI Suite branding, with a proposed clipboard icon and blue card theme. Existing approved app logos, navigation targets, activity/resume behavior and account/workspace logic remain unchanged.
+Adds an eighth App Directory entry after the existing seven. Uses the existing Home directory renderer, card CSS and parent Daniel AI Suite branding, with the approved Checker PNG and blue card theme. Existing approved app logos, navigation targets, activity/resume behavior and account/workspace logic remain unchanged.
 
 Name: **Daniel AI Data Quality Checker**
 
 Description: **Automatically review spreadsheets for missing information, duplicates, invalid values, and other potential data-quality problems.**
 
-Category: Business / Data Quality. Default status: Needs Connection. Open is disabled until an approved HTTPS deployment is explicitly configured. GitHub URL stays empty because the Checker repository has not been approved/created. No invented public URL or localhost production target is present.
+Category: Business / Data Quality. Default status: Needs Connection. Open is disabled until an approved HTTPS deployment is explicitly configured. GitHub URL now points to the user-created private Coakley11/daniel-ai-data-quality-checker repository. No invented public URL or localhost production target is present.
 
 Future connection setting: `SUITE_APP_URL_DATA_QUALITY` (or `DATA_QUALITY_APP_URL`), or `[suite_apps] data_quality_url` in Streamlit secrets. The value must be a public HTTPS URL with no embedded credentials/fragment or non-443 port. Local, private IP and internal hostnames are rejected. This is configuration validation, not a security or availability certification of a website. Leave unset for now.
 
@@ -33,3 +33,7 @@ Use a pytest base-temp folder inside this checkout in the restricted workspace. 
 ## Review and activation
 
 Review this local branch/diff, the static preview in the parent integration folder and the parent `COMMAND_CENTER_INTEGRATION.md`. Before publication: approve Checker repository owner/name/visibility, hosting/data region, company privacy/security requirements and the final icon. Connect only a verified deployment after authentication/tenant protections and upload-handling review. Rebase against the then-current target branch before any approved merge. Nothing here publishes a repository, pushes a branch, deploys an app or creates paid services.
+
+## Approved logo and local navigation update
+
+The exact approved PNG is bundled in branding/logos/data_quality_official.png. DATA_QUALITY_LOCAL_DEV=1 explicitly enables a local-only link to http://127.0.0.1:8501. It is not a production URL. The isolated local Command Center preview is at port 8502, with no copied credentials. The original seven app definitions and navigation remain unchanged. Real Checker Suite sign-in and shared company membership require configuration and additional integration; links do not grant data access.

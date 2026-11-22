@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture(autouse=True)
 def clean_settings(monkeypatch):
-    for key in ('SUITE_APP_URL_DATA_QUALITY','DATA_QUALITY_APP_URL','ROBOTICS_APP_URL','SUITE_APP_URL_ROBOTICS','ROBOTICS_LOCAL_DEV'):
+    for key in ('DATA_QUALITY_LOCAL_DEV','SUITE_APP_URL_DATA_QUALITY','DATA_QUALITY_APP_URL','ROBOTICS_APP_URL','SUITE_APP_URL_ROBOTICS','ROBOTICS_LOCAL_DEV'):
         monkeypatch.delenv(key,raising=False)
     monkeypatch.setattr('streamlit.secrets',{})
 
@@ -42,7 +42,8 @@ def test_card_metadata_and_disabled_default():
     assert app.description=='Automatically review spreadsheets for missing information, duplicates, invalid values, and other potential data-quality problems.'
     assert app.name=='Daniel AI Data Quality Checker'
     assert app.status=='Needs Connection'
-    assert app.github_url==app.streamlit_url==data_quality_app_url()==''
+    assert app.github_url=='https://github.com/Coakley11/daniel-ai-data-quality-checker'
+    assert app.streamlit_url==data_quality_app_url()==''
     assert app_registry.get_app_url('data_quality',workspace_id='ariel')==''
     assert app_icon('data_quality')=='\U0001f4cb'
     assert 'approved deployment' in launch_notice('')
@@ -75,7 +76,8 @@ def test_card_builder_reuses_branding_and_requested_description():
     assert 'Business / Data Quality' in card
     assert 'Needs Connection' in card
     assert '#2563eb' in card
-    assert app_icon('data_quality') in card
+    assert app_logo_data_uri('data_quality') in card
+    assert uses_official_logo('data_quality')
 
 
 def test_missing_url_disables_real_open_control():
@@ -107,3 +109,9 @@ def test_actual_data_quality_action_stays_disabled_and_explains_why():
     extracted('_render_app_card',ns)('data_quality',object())
     assert go.call_args.args==('Open','','app_data_quality')
     assert 'approved deployment' in st.caption.call_args.args[0]
+
+
+def test_explicit_local_navigation(monkeypatch):
+    monkeypatch.setenv("DATA_QUALITY_LOCAL_DEV","1")
+    assert data_quality_app_url()=="http://127.0.0.1:8501"
+    assert app_registry.get_app_url("data_quality")=="http://127.0.0.1:8501"

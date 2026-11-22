@@ -40,6 +40,7 @@ _BASE_THEMES: dict[str, dict[str, str]] = {
 # Approved App Directory product logos. Other apps retain their existing icons.
 _LOGO_DIR = _CC_ROOT / "branding" / "logos"
 _APP_LOGO_FILES: dict[str, str] = {
+    "data_quality": "data_quality_official.png",
     "robotics": "robotics_official.png",
     "music": "music_official_4050c33c0ac1.png",
     "command_center": "command_160.png",
