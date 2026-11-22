@@ -32,7 +32,7 @@ def extracted(name, namespace):
 
 
 def test_registration_preserves_existing_entries():
-    apps = app_registry.APP_DEFINITIONS
+    apps = tuple(a for a in app_registry.APP_DEFINITIONS if a.key != 'data_quality')
     assert [a.key for a in apps[:-1]] == ['music', 'investment', 'baseball', 'nba', 'applied_intelligence', 'future_lens']
     assert all(a.streamlit_url.startswith('https://') and a.button_label == 'Go to App' and not a.logo_file for a in apps[:-1])
     robot = apps[-1]

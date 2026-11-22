@@ -1,0 +1,153 @@
+{
+  "apps": [
+    {
+      "key": "music",
+      "name": "Music Practice Coach",
+      "icon": "\ud83c\udfb5",
+      "status": "Active",
+      "branch": "DEV",
+      "github_url": "https://github.com/Coakley11/ai-music-practice-coach/tree/dev",
+      "streamlit_url": "https://ai-music-practice-coach-6szqxqxqrqxdmryyewk8sq.streamlit.app",
+      "main_file": "streamlit_music_practice_app.py",
+      "description": "Your AI practice buddy \u2014 songs, chords, and progress tracking.",
+      "why_it_matters": "Keeps your creative skills sharp and makes practice fun.",
+      "button_label": "Go to App",
+      "category": "",
+      "logo_file": ""
+    },
+    {
+      "key": "investment",
+      "name": "Investment Portfolio Analyzer",
+      "icon": "\ud83d\udcca",
+      "status": "Active",
+      "branch": "DEV",
+      "github_url": "https://github.com/Coakley11/investment-portfolio-analyzer/tree/dev",
+      "streamlit_url": "https://investment-portfolio-analyzer-ty2sbzumvxsqwbqhkvf6rz.streamlit.app",
+      "main_file": "streamlit_app.py",
+      "description": "See how your money is doing \u2014 risk, allocation, and smart next steps.",
+      "why_it_matters": "Stay confident about financial decisions without overthinking.",
+      "button_label": "Go to App",
+      "category": "",
+      "logo_file": ""
+    },
+    {
+      "key": "baseball",
+      "name": "Baseball Explorer",
+      "icon": "\u26be",
+      "status": "Active",
+      "branch": "DEV",
+      "github_url": "https://github.com/Coakley11/baseball-stat-app/tree/dev",
+      "streamlit_url": "https://baseball-stat-app-d4jlymjc4iptaadc3kquwx.streamlit.app",
+      "main_file": "streamlit_app.py",
+      "description": "Lineups, start/sit picks, and stats when you need an edge.",
+      "why_it_matters": "Win more fantasy weeks with data-backed lineup calls.",
+      "button_label": "Go to App",
+      "category": "",
+      "logo_file": ""
+    },
+    {
+      "key": "nba",
+      "name": "Basketball Companion",
+      "icon": "\ud83c\udfc0",
+      "status": "Active",
+      "branch": "DEV",
+      "github_url": "https://github.com/Coakley11/nba-playoff-companion-ai/tree/dev",
+      "streamlit_url": "https://nba-playoff-companion-ai-gd4sx677quejdfkvappv6o.streamlit.app",
+      "main_file": "streamlit_app.py",
+      "description": "Matchups, injuries, and live game insights for basketball fans.",
+      "why_it_matters": "Walk into game day knowing who's playing and who to watch.",
+      "button_label": "Go to App",
+      "category": "",
+      "logo_file": ""
+    },
+    {
+      "key": "applied_intelligence",
+      "name": "Applied Intelligence",
+      "icon": "\ud83d\udcd0",
+      "status": "Active",
+      "branch": "DEV",
+      "github_url": "https://github.com/Coakley11/Applied-mathematical-intelligence/tree/dev",
+      "streamlit_url": "https://applied-mathematical-intelligence-8l8bqrzpp6fghaj7xuig53.streamlit.app",
+      "main_file": "streamlit_app.py",
+      "description": "Explore applied mathematics, quantitative reasoning, problem solving, modeling, decision-making, and AI-assisted analytical thinking.",
+      "why_it_matters": "Build sharper analytical instincts for school, work, and everyday decisions.",
+      "button_label": "Go to App",
+      "category": "",
+      "logo_file": ""
+    },
+    {
+      "key": "future_lens",
+      "name": "AI Future Simulator",
+      "icon": "\ud83d\udd2e",
+      "status": "Active",
+      "branch": "DEV",
+      "github_url": "https://github.com/Coakley11/future-lens-ai-transition-simulator/tree/dev",
+      "streamlit_url": "https://future-lens-ai-transition-simulator-m6n4kaku28ztzlxfts2xt6.streamlit.app",
+      "main_file": "streamlit_app.py",
+      "description": "Explore how AI might reshape music, money, sports, and teaching.",
+      "why_it_matters": "Helps you adapt early instead of reacting late.",
+      "button_label": "Go to App",
+      "category": "",
+      "logo_file": ""
+    },
+    {
+      "key": "robotics",
+      "name": "Daniel AI Robotics",
+      "icon": "",
+      "status": "Needs Connection",
+      "branch": "FEATURE",
+      "github_url": "https://github.com/Coakley11/daniel-ai-robotics",
+      "streamlit_url": "",
+      "main_file": "robotics_lab/dashboard.py",
+      "description": "Virtual robotics laboratory for designing, simulating, and developing an intelligent physical humanoid robot.",
+      "why_it_matters": "Develop and verify humanoid robot behavior in simulation before physical hardware.",
+      "button_label": "Open",
+      "category": "Robotics / AI",
+      "logo_file": "robotics_official.png"
+    }
+  ],
+  "themes": {
+    "music": {
+      "accent": "#a855f7",
+      "bg": "#faf5ff",
+      "border": "#e9d5ff",
+      "emoji": "\ud83c\udfb5"
+    },
+    "investment": {
+      "accent": "#0d9488",
+      "bg": "#f0fdfa",
+      "border": "#99f6e4",
+      "emoji": "\ud83d\udcca"
+    },
+    "baseball": {
+      "accent": "#16a34a",
+      "bg": "#f0fdf4",
+      "border": "#bbf7d0",
+      "emoji": "\u26be"
+    },
+    "nba": {
+      "accent": "#ea580c",
+      "bg": "#fff7ed",
+      "border": "#fed7aa",
+      "emoji": "\ud83c\udfc0"
+    },
+    "applied_intelligence": {
+      "accent": "#0ea5e9",
+      "bg": "#f0f9ff",
+      "border": "#7dd3fc",
+      "emoji": "\ud83d\udcd0"
+    },
+    "future_lens": {
+      "accent": "#7c3aed",
+      "bg": "#f5f3ff",
+      "border": "#ddd6fe",
+      "emoji": "\ud83d\udd2e"
+    },
+    "robotics": {
+      "accent": "#0066cc",
+      "bg": "#f0f9ff",
+      "border": "#bae6fd",
+      "emoji": "\u25b6"
+    }
+  }
+}

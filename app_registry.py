@@ -18,6 +18,7 @@ except ImportError:  # pragma: no cover
     requests = None
 
 from app_branding import app_icon
+from data_quality_directory import data_quality_app_url
 from app_urls import (
     APP_BRANCH,
     APPLIED_INTELLIGENCE_GITHUB_URL,
@@ -160,6 +161,20 @@ APP_DEFINITIONS: tuple[AppDefinition, ...] = (
         category="Robotics / AI",
         logo_file="robotics_official.png",
     ),
+    AppDefinition(
+        key="data_quality",
+        name="Daniel AI Data Quality Checker",
+        icon=app_icon("data_quality"),
+        status="Prototype" if data_quality_app_url() else "Needs Connection",
+        branch="LOCAL",
+        github_url="",
+        streamlit_url=data_quality_app_url(),
+        main_file="app.py",
+        description="Automatically review spreadsheets for missing information, duplicates, invalid values, and other potential data-quality problems.",
+        why_it_matters="Find records that need verification before relying on a spreadsheet.",
+        button_label="Open",
+        category="Business / Data Quality",
+    ),
 )
 
 
@@ -209,6 +224,9 @@ def _url_is_live(url: str) -> bool:
 
 def get_app_url(key: str, connections: list[ConnectionStatus] | None = None, *, workspace_id: str = "") -> str:
     """Return the public Streamlit viewer URL for navigation buttons."""
+    if key == "data_quality":
+        # Navigation only: Checker does not yet consume Suite identity/workspace context.
+        return data_quality_app_url()
     for app in APP_DEFINITIONS:
         if app.key == key:
             base = robotics_app_url() if key == "robotics" else app.streamlit_url.strip()
