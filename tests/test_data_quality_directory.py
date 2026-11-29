@@ -109,6 +109,7 @@ def test_actual_data_quality_action_stays_disabled_and_explains_why():
     extracted('_render_app_card',ns)('data_quality',object())
     assert go.call_args.args==('Open','','app_data_quality')
     assert 'approved deployment' in st.caption.call_args.args[0]
+    assert st.caption.call_args.args[0].startswith('Hosting pending')
 
 
 def test_explicit_local_navigation(monkeypatch):

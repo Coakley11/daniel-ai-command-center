@@ -37,3 +37,7 @@ Review this local branch/diff, the static preview in the parent integration fold
 ## Approved logo and local navigation update
 
 The exact approved PNG is bundled in branding/logos/data_quality_official.png. DATA_QUALITY_LOCAL_DEV=1 explicitly enables a local-only link to http://127.0.0.1:8501. It is not a production URL. The isolated local Command Center preview is at port 8502, with no copied credentials. The original seven app definitions and navigation remain unchanged. Real Checker Suite sign-in and shared company membership require configuration and additional integration; links do not grant data access.
+
+## Rebased onto current Dev (2026-11-28)
+
+Branch `integration/data-quality-checker-dev` replays the original two commits (`ed036a4`, `c66d1ac`) on top of remote Dev `52c6e02` (the suite_sid / module-refresh security fixes). They applied without conflicts; the security module refresh still runs first in `ai_command_center.py`. With no approved Dev URL the card shows Open disabled with "Not connected" and the notice "Hosting pending: ...". Focused tests: the 11 integration modules above plus `test_security_module_refresh.py`, `test_security_suite_sid_disabled.py`, `test_suite_auth_browser.py` (74 passed). Not pushed or deployed.
