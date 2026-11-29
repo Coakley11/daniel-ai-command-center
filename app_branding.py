@@ -46,6 +46,9 @@ _APP_LOGO_FILES: dict[str, str] = {
     "command_center": "command_160.png",
     "investment": "investment_official_885952150f87.png",
     "baseball": "baseball_official_d9f0256884bd.png",
+    "nba": "nba_emblem_256.png",
+    # AMI (Applied Mathematical Intelligence): the shared assistant identity.
+    "applied_intelligence": "ami_emblem_256.png",
 }
 
 
@@ -80,7 +83,8 @@ def app_brand_html(app_key: str, css_class: str, *, fallback_icon: str = "") -> 
     """One brand renderer for cards and navigation; approved apps never revert to emoji."""
     uri = app_logo_data_uri(app_key)
     names = {"robotics": "Daniel AI Robotics", "music": "Music Practice Coach", "investment": "Investment Portfolio Analyzer",
-             "baseball": "Baseball Explorer", "command_center": "Command Center"}
+             "baseball": "Baseball Explorer", "command_center": "Command Center",
+             "nba": "Basketball Companion", "applied_intelligence": "AMI"}
     label = names.get(app_key, app_key)
     if uri:
         return (f'<img class="{html.escape(css_class, quote=True)}" src="{uri}" '

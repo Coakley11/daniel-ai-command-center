@@ -26,6 +26,8 @@ MODULE_FILES = (
     "suite_auth_browser.py",
     "suite_command_center_link.py",
     "suite_brand_assets.py",
+    # AMI assistant identity; each app ships static/branding/ami_emblem_96.png beside it.
+    "suite_ami_brand.py",
     # Canonical for every app, Baseball included: these copies own Baseball's Continue contract (Historical stat,
     # Hall of Fame target, Draft Lab route) and the lazy music_resume_payload import. Fix them here, never in an app.
     "suite_deep_links.py",

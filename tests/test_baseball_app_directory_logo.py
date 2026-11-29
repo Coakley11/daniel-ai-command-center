@@ -18,5 +18,5 @@ class BaseballLogoTests(unittest.TestCase):
     def test_other_cards_keep_their_existing_icons(self):
         music = base64.b64decode(app_logo_data_uri('music').split(',', 1)[1])
         self.assertEqual(hashlib.sha256(music).hexdigest(), '4050c33c0ac1e6963b2b9ab79f8770f4520af78a6ec30751c7ac61a1d65fe1a7')
-        for key in ('nba', 'applied_intelligence', 'future_lens'):
+        for key in ('future_lens',):
             self.assertEqual(app_logo_data_uri(key), '')

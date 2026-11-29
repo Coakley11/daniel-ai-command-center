@@ -145,6 +145,7 @@ st.markdown(
     .cc-logo-unavailable { font-size:0.75rem; color:inherit; }
     img[data-app-logo="music"] { background:#130b3a; }
     .cc-insight-logo { width:40px; height:40px; display:block; object-fit:contain; border-radius:8px; }
+    .cc-section-logo { width:32px; height:32px; object-fit:contain; vertical-align:middle; border-radius:7px; margin-right:0.35rem; }
     .cc-continue-logo { width:28px; height:28px; object-fit:contain; vertical-align:middle; background:white; border-radius:6px; margin-right:0.4rem; }
     .cc-hero h1 { margin: 0 0 0.35rem 0; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.02em; }
     .cc-hero p { margin: 0; font-size: 1rem; line-height: 1.55; opacity: 0.95; max-width: 720px; }
@@ -515,7 +516,8 @@ def _render_practice_log_continue_debug(cards: list[ContinueCard]) -> None:
 
 def _render_recent_ami_questions(questions: list[RecentAmiQuestion]) -> None:
     st.markdown(
-        f'<div class="cc-section-title">{SECTION_ICONS["ami"]} Recent AMI Questions</div>',
+        f'<div class="cc-section-title">{app_brand_html("applied_intelligence", "cc-section-logo", fallback_icon=SECTION_ICONS["ami"])} '
+        "Recent AMI Questions</div>",
         unsafe_allow_html=True,
     )
     st.markdown(

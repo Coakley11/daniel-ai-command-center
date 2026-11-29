@@ -28,5 +28,37 @@
       768,
       512
     ]
+  },
+  "nba": {
+    "source": "Basketball_Companion_Approved_Logo.jpg",
+    "sha256": "92c250d8c28048b7e6296d9ac1931a3039a2fe521ca3695af8615dffbb5cb2a3",
+    "approved_filename": "a_dynamic_cinematic_sports_app_logo_rounded_squa.png",
+    "emblem_crop": [
+      37,
+      37,
+      1217,
+      1217
+    ],
+    "full_size": [
+      1254,
+      1254
+    ],
+    "note": "Copy of the user-supplied approved image as received in chat (JPEG). Replace with the PNG original if supplied and re-run the build script."
+  },
+  "ami": {
+    "source": "AMI_Approved_Logo.jpg",
+    "sha256": "258bcec5a0cf527daec081fc968f524a32795b98e1a02db8473773affc0d2a95",
+    "approved_filename": "a_clean_high_contrast_app_style_icon_a_rounded_s.png",
+    "emblem_crop": [
+      292,
+      57,
+      1225,
+      970
+    ],
+    "full_size": [
+      1536,
+      1024
+    ],
+    "note": "Copy of the user-supplied approved image as received in chat (JPEG). Replace with the PNG original if supplied and re-run the build script."
   }
 }
