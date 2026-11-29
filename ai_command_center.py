@@ -766,6 +766,9 @@ def _build_app_card_html(app_key: str, snapshot: ActivitySnapshot) -> str:
     if app_key == "robotics":
         from robotics_directory import description_html
         details = description_html(app)
+    elif app_key == "data_quality":
+        from data_quality_directory import description_html
+        details = description_html(app)
 
     if card.when:
         top_right = f'<div class="cc-app-when" style="color:{accent};">{html.escape(card.when)}</div>'
@@ -817,6 +820,9 @@ def _render_app_card(app_key: str, snapshot: ActivitySnapshot) -> None:
         from robotics_directory import launch_notice
         if notice := launch_notice(url):
             st.caption(notice)
+    elif app_key == "data_quality":
+        from data_quality_directory import launch_notice
+        st.caption(launch_notice(url))
 
 
 def _render_app_directory(snapshot: ActivitySnapshot) -> None:

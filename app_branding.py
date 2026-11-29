@@ -19,6 +19,7 @@ _CC_ROOT = Path(__file__).resolve().parent
 _SYNCED_AMI = _CC_ROOT / "branding" / "applied_intelligence_suite_branding.py"
 
 _BASE_ICONS: dict[str, str] = {
+    "data_quality": "📋",
     "music": "🎵",
     "investment": "📊",
     "baseball": "⚾",
@@ -27,6 +28,7 @@ _BASE_ICONS: dict[str, str] = {
 }
 
 _BASE_THEMES: dict[str, dict[str, str]] = {
+    "data_quality": {"accent": "#2563eb", "bg": "#eff6ff", "border": "#bfdbfe"},
     "robotics": {"accent": "#0066cc", "bg": "#f0f9ff", "border": "#bae6fd"},
     "music": {"accent": "#a855f7", "bg": "#faf5ff", "border": "#e9d5ff"},
     "investment": {"accent": "#0d9488", "bg": "#f0fdfa", "border": "#99f6e4"},
@@ -38,6 +40,7 @@ _BASE_THEMES: dict[str, dict[str, str]] = {
 # Approved App Directory product logos. Other apps retain their existing icons.
 _LOGO_DIR = _CC_ROOT / "branding" / "logos"
 _APP_LOGO_FILES: dict[str, str] = {
+    "data_quality": "data_quality_official.png",
     "robotics": "robotics_official.png",
     "music": "music_official_4050c33c0ac1.png",
     "command_center": "command_160.png",
