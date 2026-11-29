@@ -2,8 +2,9 @@
 """Derive the AMI and Basketball Companion emblem PNGs from the approved originals.
 
 Presentation only. The approved artwork is never redrawn: each emblem is a crop of the
-original's rounded-square tile, with the dark outer background made transparent so it sits
-cleanly on light and dark surfaces, resized with LANCZOS.
+original's rounded-square tile, resized with LANCZOS. An original that already carries its own
+transparency (the AMI PNG) keeps its alpha exactly and is cropped to its opaque tile; an opaque
+original (Basketball Companion) gets a rounded-corner mask over the dark outer background.
 
 Outputs: branding/logos/{ami,nba}_emblem_{256,96}.png. Command Center ships the 256 px files;
 the apps own the copies they serve (nba-playoff-companion-ai and Applied-mathematical-intelligence
@@ -24,19 +25,25 @@ ROOT = Path(__file__).resolve().parent.parent
 ORIGINALS = ROOT / "branding" / "originals"
 LOGOS = ROOT / "branding" / "logos"
 
-# (source file, tile crop box l,t,r,b, corner radius as a fraction of the tile side)
+# (source file, tile crop box l,t,r,b or None = the original's own alpha bounds,
+#  corner radius as a fraction of the tile side or None = keep the original's alpha)
 SPECS = {
-    "ami": ("AMI_Approved_Logo.jpg", (292, 57, 1225, 970), 0.19),
-    "nba": ("Basketball_Companion_Approved_Logo.jpg", (37, 37, 1217, 1217), 0.15),
+    "ami": ("AMI_Approved_Logo.png", None, None),
+    "nba": ("Basketball_Companion_Approved_Logo.png", (37, 37, 1217, 1217), 0.15),
 }
 SIZES = (256, 96)
 
 
-def emblem(source: Path, box: tuple[int, int, int, int], radius: float) -> Image.Image:
-    tile = Image.open(source).convert("RGBA").crop(box)
+def emblem(source: Path, box: tuple[int, int, int, int] | None, radius: float | None) -> Image.Image:
+    image = Image.open(source).convert("RGBA")
+    if box is None:
+        box = image.getchannel("A").point(lambda a: 255 if a >= 128 else 0).getbbox()
+    tile = image.crop(box)
     side = max(tile.size)
     square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     square.paste(tile, ((side - tile.width) // 2, (side - tile.height) // 2))
+    if radius is None:
+        return square
     # Supersampled rounded-rectangle mask for a smooth edge.
     scale = 4
     mask = Image.new("L", (side * scale, side * scale), 0)

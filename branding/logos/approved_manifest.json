@@ -33,18 +33,18 @@
   },
   "nba": {
     "file": "nba_emblem_256.png",
-    "sha256": "35cc06a775655d45f04eeddfcd3be02a9b9ff1b719257e07b16906b8877b1614",
+    "sha256": "fc22a1bcd33ac63676b9ed49f7661c1032105f5af05d87863cd9907309e7ff95",
     "source_repository": "nba-playoff-companion-ai",
     "source_path": "static/branding/nba_emblem_256.png",
     "transformation": "none; exact approved app asset bytes (emblem derived from branding/originals by scripts/build_ami_basketball_logo_assets.py)",
-    "source_commit": "b1e6067"
+    "source_commit": "1d92082"
   },
   "applied_intelligence": {
     "file": "ami_emblem_256.png",
-    "sha256": "3e735f88fb28c7e46cac69bf851600ffc581b60ac62dd2cc4a6596ae702db4ec",
+    "sha256": "cd2ad9e37d272b5b3371d6a612f8321063d2c3f896482c9c4ce1480d45748dc1",
     "source_repository": "Applied-mathematical-intelligence",
     "source_path": "static/branding/ami_emblem_256.png",
     "transformation": "none; exact approved app asset bytes (emblem derived from branding/originals by scripts/build_ami_basketball_logo_assets.py)",
-    "source_commit": "172d4a1"
+    "source_commit": "8174132"
   }
 }

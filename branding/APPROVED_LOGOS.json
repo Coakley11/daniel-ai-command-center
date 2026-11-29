@@ -30,8 +30,8 @@
     ]
   },
   "nba": {
-    "source": "Basketball_Companion_Approved_Logo.jpg",
-    "sha256": "92c250d8c28048b7e6296d9ac1931a3039a2fe521ca3695af8615dffbb5cb2a3",
+    "source": "Basketball_Companion_Approved_Logo.png",
+    "sha256": "8114505fce497cb901965f92904fec2c13f8caba591dafac88d35d6c83efd9e0",
     "approved_filename": "a_dynamic_cinematic_sports_app_logo_rounded_squa.png",
     "emblem_crop": [
       37,
@@ -39,26 +39,26 @@
       1217,
       1217
     ],
+    "background": "opaque original; rounded-corner mask over the dark outer background",
     "full_size": [
       1254,
       1254
-    ],
-    "note": "Copy of the user-supplied approved image as received in chat (JPEG). Replace with the PNG original if supplied and re-run the build script."
+    ]
   },
   "ami": {
-    "source": "AMI_Approved_Logo.jpg",
-    "sha256": "258bcec5a0cf527daec081fc968f524a32795b98e1a02db8473773affc0d2a95",
+    "source": "AMI_Approved_Logo.png",
+    "sha256": "ab7c8f0cc15ed8bbcdaa1e607826d3f47ed35d73e2a55be3e9eb1bb8d7895f0b",
     "approved_filename": "a_clean_high_contrast_app_style_icon_a_rounded_s.png",
     "emblem_crop": [
       292,
-      57,
+      58,
       1225,
       970
     ],
+    "background": "original transparency kept exactly; cropped to the opaque tile",
     "full_size": [
       1536,
       1024
-    ],
-    "note": "Copy of the user-supplied approved image as received in chat (JPEG). Replace with the PNG original if supplied and re-run the build script."
+    ]
   }
 }
