@@ -40,4 +40,4 @@ def description_html(app):
 
 def launch_notice(url):
     return ('Hosting pending: the Checker has no approved Dev deployment yet, so Open is disabled until an approved deployment is connected.'
-            if not url else 'Prototype. Sign in at the Checker separately; this link does not grant access to company records.')
+            if not url else 'Dev version. Sign in at the Checker separately; this link does not grant access to company records.')

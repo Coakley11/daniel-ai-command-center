@@ -8,7 +8,7 @@ Adds an eighth App Directory entry after the existing seven. Uses the existing H
 
 Name: **Daniel AI Data Quality Checker**
 
-Description: **Automatically review spreadsheets for missing information, duplicates, invalid values, and other potential data-quality problems.**
+Description: **Review spreadsheets for data-quality problems, then clean, reconcile and analyse them. Company and project workspaces, statistical tests and modeling, AI evaluation, and a local-only radiology module.**
 
 Category: Business / Data Quality. Default status: Needs Connection. Open is disabled until an approved HTTPS deployment is explicitly configured. GitHub URL now points to the user-created private Coakley11/daniel-ai-data-quality-checker repository. No invented public URL or localhost production target is present.
 

@@ -39,7 +39,7 @@ def test_existing_seven_apps_and_themes_are_unchanged():
 
 def test_card_metadata_and_disabled_default():
     app=next(a for a in app_registry.APP_DEFINITIONS if a.key=='data_quality')
-    assert app.description=='Automatically review spreadsheets for missing information, duplicates, invalid values, and other potential data-quality problems.'
+    assert app.description=='Review spreadsheets for data-quality problems, then clean, reconcile and analyse them. Company and project workspaces, statistical tests and modeling, AI evaluation, and a local-only radiology module.'
     assert app.name=='Daniel AI Data Quality Checker'
     assert app.status=='Needs Connection'
     assert app.github_url=='https://github.com/Coakley11/daniel-ai-data-quality-checker'
@@ -72,7 +72,7 @@ def test_card_builder_reuses_branding_and_requested_description():
     card=extracted('_build_app_card_html',namespace)('data_quality',object())
     assert 'cc-app-card' in card and 'cc-app-icon-wrap' in card
     assert 'Daniel AI Data Quality Checker' in card
-    assert 'Automatically review spreadsheets' in card
+    assert 'Review spreadsheets for data-quality problems' in card
     assert 'Business / Data Quality' in card
     assert 'Needs Connection' in card
     assert '#2563eb' in card
