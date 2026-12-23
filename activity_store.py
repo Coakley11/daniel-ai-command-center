@@ -55,6 +55,7 @@ APP_REPO_DIRS: dict[str, str] = {
     "nba": "nba-playoff-companion-ai",
     "applied_intelligence": "Applied-mathematical-intelligence",
     "future_lens": "future-lens-ai-transition-simulator",
+    "robotics": "daniel-ai-robotics",
 }
 
 def _user_state_paths(app_key: str) -> tuple[Path, ...]:

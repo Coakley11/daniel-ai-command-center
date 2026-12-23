@@ -34,6 +34,7 @@ NAMESPACE_PREVIEW_APPS: tuple[tuple[str, str], ...] = (
     ("music", "Music"),
     ("nba", "NBA"),
     ("future_lens", "FutureLens"),
+    ("robotics", "Robotics"),
 )
 
 _ISSUE_QUERY_MISMATCH = "query_workspace_mismatch"

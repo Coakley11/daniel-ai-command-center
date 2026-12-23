@@ -41,6 +41,7 @@ _SUITE_STORAGE_APP_IDS: tuple[str, ...] = (
     "nba",
     "applied_intelligence",
     "future_lens",
+    "robotics",
 )
 
 

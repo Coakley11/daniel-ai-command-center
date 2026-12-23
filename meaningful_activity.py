@@ -31,8 +31,9 @@ APP_LABELS: dict[str, str] = {
     "applied_intelligence": "Applied Mathematical Intelligence",
     "future_lens": "Future Lens",
     "nba": "NBA Playoff Companion",
+    "robotics": "Daniel AI Robotics",
 }
-APP_ORDER = ("investment", "baseball", "music", "applied_intelligence", "future_lens", "nba")
+APP_ORDER = ("investment", "baseball", "music", "applied_intelligence", "future_lens", "nba", "robotics")
 
 
 @dataclass(frozen=True)
@@ -276,16 +277,47 @@ def _future_lens(event: dict[str, Any]) -> Classified | None:
     return None
 
 
+# Robotics reports only a fixed list of event names (robotics_lab/activity.py): never conversation text, recordings,
+# measurements or scores. Opening a page is not an accomplishment.
+_ROBOTICS: dict[str, tuple[str, str]] = {
+    "lesson_finished": ("lesson", "Finished a music lesson with Elena"),
+    "listened": ("listened", "Had a recording measured"),
+    "outing": ("outing", "Went to {page}"),
+    "band_played": ("band", "Played with the Virtual Band"),
+    "draft_started": ("draft", "Started a practice mock draft"),
+    "robot_instructed": ("robot", "Gave the walking robot an instruction"),
+    "demo_watched": ("demo", "Watched a demonstration of {page}"),
+}
+
+
+def _robotics(event: dict[str, Any]) -> Classified | None:
+    known = _ROBOTICS.get(str(event.get("event") or ""))
+    if not known:
+        return None
+    page = str(event.get("page") or "").strip()
+    if "{page}" in known[1] and not page:
+        return None
+    return (known[0], known[1].format(page=page), 1, 0.0, page)
+
+
 _CLASSIFIERS: dict[str, Callable[[dict[str, Any]], Classified | None]] = {
     "investment": _investment,
     "baseball": _baseball,
     "music": _music,
     "applied_intelligence": _applied_intelligence,
     "future_lens": _future_lens,
+    "robotics": _robotics,
 }
 
 # How a group with several items reads. {n}=count, {amount}=sum, {details}=distinct details.
 _PLURAL: dict[tuple[str, str], str] = {
+    ("robotics", "lesson"): "Finished {n} music lessons with Elena",
+    ("robotics", "listened"): "Had {n} recordings measured",
+    ("robotics", "outing"): "Went on {n} outings ({details})",
+    ("robotics", "band"): "Played with the Virtual Band {n} times",
+    ("robotics", "draft"): "Started {n} practice mock drafts",
+    ("robotics", "robot"): "Gave the walking robot {n} instructions",
+    ("robotics", "demo"): "Watched {n} demonstrations ({details})",
     ("investment", "real_deposit"): "Added {amount} to your real portfolio ({n} deposits)",
     ("investment", "real_withdrawal"): "Withdrew {amount} from your real portfolio ({n} withdrawals)",
     ("investment", "real_buy"): "Recorded {n} real purchases ({details})",

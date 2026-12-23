@@ -44,11 +44,13 @@ APP_LABELS: dict[str, str] = {
     "investment": "Investment",
     "applied_intelligence": "Applied Intelligence",
     "future_lens": "Future Lens",
+    "robotics": "Robotics",
 }
 
 # Events stored for diagnostics/coach but omitted from Recent Activity unless summarized.
 FEED_SUPPRESSED: frozenset[tuple[str, str]] = frozenset(
     {
+        ("robotics", "opened"),  # opening a page is not activity worth showing
         ("music", "song_selected"),
         ("music", "display_key_changed"),
         ("music", "backing_track_started"),

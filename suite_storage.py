@@ -32,6 +32,7 @@ ACTIVE_APP_KEYS = frozenset(
         "nba",
         "applied_intelligence",
         "future_lens",
+        "robotics",
     }
 )
 
